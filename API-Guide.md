@@ -5,6 +5,7 @@ It lets you:
 - Retrieve the numeric ID for your custom animation event.
 - Send that event to DAF so it can evaluate JSON definitions and play the corresponding animation chain.
 
+Refer to the README of the linked repository above for instructions on how to include it in your project automatically.
 ---
 
 ## Header Overview
