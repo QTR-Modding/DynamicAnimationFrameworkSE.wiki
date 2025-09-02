@@ -1,11 +1,11 @@
 # Dynamic Animation Framework SE – Native C++ API Reference
 
-This page explains the [C++ API header](https://github.com/QTR-Modding/DynamicAnimationFrameworkSE_API) you can include in your own SKSE plugin to send events to DAF.
+This page explains the [C++ API header](https://github.com/QTR-Modding/DynamicAnimationFrameworkSE_API) you can include in your own SKSE plugin to send events to DAF.<br>
+Refer to the README of the linked repository for instructions on how to include it in your project automatically.
 It lets you:
 - Retrieve the numeric ID for your custom animation event.
 - Send that event to DAF so it can evaluate JSON definitions and play the corresponding animation chain.
 
-Refer to the README of the linked repository above for instructions on how to include it in your project automatically.
 ---
 
 ## Header Overview
