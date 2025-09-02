@@ -101,7 +101,7 @@ Animations entries are first tried as an Idle ID (using the same rules above). I
 The full list can be found [here](https://github.com/QTR-Modding/DynamicAnimationFrameworkSE/blob/main/include/Presets/PresetInterface.h).
 You can declare:
 - A list of built‑in event numbers, OR
-- Use a custom event name when a mod registers its own event via the API with that name.
+- Use a custom event name when a mod registers its own event via the API with that name. See [here](https://github.com/QTR-Modding/DynamicAnimationFrameworkSE_API/wiki#how-event-ids-exist) for more info.
 
 | Number | Event |
 |--------|-------|
@@ -312,11 +312,5 @@ Custom event:
 ```
 
 ---
-
-# 15. Coming Later
-
-Separate document planned for:
-- Custom event triggering (API usage)
-- Group file format details
 
 Happy animating!
