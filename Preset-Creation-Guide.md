@@ -88,7 +88,7 @@ Any field that talks about “IDs” can use ANY of these styles:
 3. EditorID (the name shown in tools like xEdit / CK):  
    IronSword
 
-4. Group name (for “forms” only, if you made a group file):  
+4. Group name (for “forms” only, if you made a [group file](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups#form-groups-user-quick-guide)):  
    CommonSwords
 
 You can mix them in the same list.  
