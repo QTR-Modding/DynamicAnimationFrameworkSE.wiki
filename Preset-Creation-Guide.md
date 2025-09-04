@@ -27,6 +27,9 @@ Meaning:
 Launch the game → log should show the folder and file were found.
 
 ---
+> ⚠️⚠️⚠️**Important**⚠️⚠️⚠️<br>
+Idles are currently disabled. Please use raw animation names.
+
 
 # 2. Folder Rules
 
