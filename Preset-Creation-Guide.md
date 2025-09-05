@@ -76,6 +76,9 @@ About delay:
 
 This feature will delay the action associated with the event (pick up, open menu, etc.) by the specified duration.
 
+> ⚠️ The delay feature is currently disabled on menu exit events.<br>
+Contact the mod author if you need this feature.
+
 ---
 
 # 5. IDs (Very Important)
