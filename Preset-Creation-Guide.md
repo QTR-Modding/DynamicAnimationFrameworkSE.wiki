@@ -28,7 +28,7 @@ Launch the game → log should show the folder and file were found.
 
 ---
 > ⚠️⚠️⚠️**Important**⚠️⚠️⚠️<br>
-Idles are currently disabled. Please use raw animation names.
+Idles are currently disabled. Please use animation event names.
 
 
 # 2. Folder Rules
@@ -58,7 +58,7 @@ No arrays of multiple definitions. Just plain key/value pairs.
 |-----|-----------|--------------|
 | priority | No (default 0) | Lower number wins if multiple match |
 | events | Yes | List of event numbers OR one custom event name (string) |
-| animations | Yes | List of animation entries (idle IDs or raw animation names) |
+| animations | Yes | List of animation entries (idle IDs or animation event names) |
 | durations | No | List of animation durations in milliseconds |
 | forms | No | Item IDs you want to react to |
 | form_types | No | Form types (names or numbers) |
@@ -96,7 +96,7 @@ Any field that talks about “IDs” can use ANY of these styles:
 
 You can mix them in the same list.  
 If something can’t be resolved, a log warning is shown.  
-Animations entries are first tried as an Idle ID (using the same rules above). If not found, the string is used as a raw animation name.
+Animations entries are first tried as an Idle ID (using the same rules above). If not found, the string is used as an animation event name.
 
 ---
 
@@ -154,7 +154,7 @@ Rules:
 - Leave durations out entirely if you don’t care about timing.
 - Each animation entry:
   - If it resolves to an Idle (by ID rules) → that idle plays.
-  - Otherwise treated as a raw animation name.
+  - Otherwise treated as an animation event name.
 
 Simple:
 ```json
