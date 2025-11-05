@@ -1,12 +1,8 @@
-
-
----
-
 # 1. Quick Start (TL;DR)
 
 1. Create a folder for your mod:  
    Data/SKSE/Plugins/DAF/animData/MyMod/
-2. Put a JSON file inside (example: PickupBasic.json)
+2. Put a JSON file inside (example: MyFile.json)
 3. Minimal example:
 
 ```json
@@ -21,25 +17,27 @@
 Meaning:  
 - events: [5] → ItemPickup  
 - forms: ["IronSword"] → the item (ID) you’re targeting  
-- animations: ["MyPickupIdle"] → idle or animation to play  
+- animations: ["MyPickupIdle"] → animation event name to send (see Important note below)  
 - priority: lower numbers override higher numbers
 
 Launch the game → log should show the folder and file were found.
 
 ---
-> ⚠️⚠️⚠️**Important**⚠️⚠️⚠️<br>
-Idles are currently disabled. Please use animation event names.
+> ⚠️⚠️⚠️ Important ⚠️⚠️⚠️  
+> Idles are currently disabled. Please use animation event names.
 
+---
 
 # 2. Folder Rules
 
 | Rule | Meaning |
 |------|---------|
 | Base path | Data/SKSE/Plugins/DAF/animData/ |
-| Must be inside a subfolder | animData/MyMod/YourFile.json |
+| Must be inside a subfolder | animData/MyMod/MyFile.json |
 | No nested folders | animData/MyMod/Sub/… (ignored) |
 | No JSON directly in animData root | Ignored |
 | Folder naming | Keep it simple (letters, numbers, underscores) |
+| Special characters are skipped | Folders with any of these characters are skipped and warned: `! @ # $ % ^ & * ( ) [ ] { } ; : ' " \ | , . < > / ?` |
 
 Use one folder per mod/author.
 
@@ -57,57 +55,65 @@ No arrays of multiple definitions. Just plain key/value pairs.
 | Key | Required? | What It Does |
 |-----|-----------|--------------|
 | priority | No (default 0) | Lower number wins if multiple match |
-| events | Yes | List of event numbers OR one custom event name (string) |
-| animations | Yes | List of animation entries (idle IDs or animation event names) |
+| events | Yes | List of built‑in event numbers OR one custom event name (string) |
+| animations | Yes | List of animation entries (animation event names; idles currently disabled) |
 | durations | No | List of animation durations in milliseconds |
-| forms | No | Item IDs you want to react to |
-| form_types | No | Form types (names or numbers) |
-| keywords | No | Item keywords or keyword groups |
-| actors | No | Actor IDs you want to restrict to |
-| locations | No | Location IDs |
-| actor_keywords | No | Keywords the actor must have |
+| forms | No | IDs to react to (supports negation via `!` in string tokens) |
+| form_types | No | Form types (numbers or names; names support negation via `!`) |
+| keywords | No | Item keywords or keyword groups (supports negation via `!`) |
+| actors | No | IDs for the actors you want to target (strings support negation via `!`) |
+| locations | No | Location IDs (supports negation via `!`) |
+| actor_keywords | No | Keywords the actor must have (supports negation via `!`) |
+| conditions | No | Perk IDs evaluated as conditions on (actor, targetRef); supports negation via `!` |
 | attach_node | No | A node name to attach item 3D to |
 | delay | No | A single number OR true (explained below) |
 
+Notes on values and negation:
+- For string-based lists (forms, form_types when using names, keywords, actors when using names, locations, actor_keywords, conditions), prefix a token with `!` to exclude it.
+- Numeric-only lists (actors as numeric IDs, form_types as numbers) are include-only.
+
 About delay:
-- "delay": true → returns sum of non‑zero durations (or 0 if none)  
-- "delay": 30 → custom override by 30
+- `"delay": true` → returns sum of non‑zero durations (or 0 if none)  
+- `"delay": 30` → custom override by 30
 - Omit if not needed
 
 This feature will delay the action associated with the event (pick up, open menu, etc.) by the specified duration.
 
-> ⚠️ The delay feature is currently disabled on menu exit events.<br>
-Contact the mod author if you need this feature.
+> ⚠️ The delay feature is currently disabled on menu exit events.  
+> Contact the mod author if you need this feature.
 
 ---
 
 # 5. IDs (Very Important)
 
-Any field that talks about “IDs” can use ANY of these styles:
+Any field that talks about “ID” can use ANY of these styles:
 
 1. Plugin‑local ID (load‑order safe):  
-   MyPlugin.esp~0x01ABCDEF
+   0x01ABCDEF~MyPlugin.esp
 
-2. Full FormID (8 hex digits):  
+2. Full ID (8 hex digits):  
    00012EB7
 
-3. EditorID (the name shown in tools like xEdit / CK):  
+3. Editor name (the name shown in tools like xEdit / CK):  
    IronSword
 
-4. Group name (for “forms” only, if you made a [group file](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups#form-groups-user-quick-guide)):  
+4. Group name (for “forms” only, using a [Form Groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) file):  
    CommonSwords
 
 You can mix them in the same list.  
 If something can’t be resolved, a log warning is shown.  
-Animations entries are first tried as an Idle ID (using the same rules above). If not found, the string is used as an animation event name.
+Animation entries are used as animation event names (idles are currently disabled).
+
+Implementation detail:
+- When the game supplies a reference (e.g., picking up a placed reference), DAF matches `forms`, `keywords`, and `form_types` against the reference’s base object automatically.
 
 ---
 
 # 6. Events (Built‑In & Custom)
-The full list can be found [here](https://github.com/QTR-Modding/DynamicAnimationFrameworkSE/blob/main/include/Presets/PresetInterface.h).
+
 You can declare:
 - A list of built‑in event numbers, OR
-- Use a custom event name when a mod registers its own event via the API with that name. See [here](https://github.com/QTR-Modding/DynamicAnimationFrameworkSE/wiki/API-Guide#how-event-ids-exist) for more info.
+- Use a custom event name when a mod registers/sends its own event via the API with that name.
 
 | Number | Event |
 |--------|-------|
@@ -144,6 +150,8 @@ Examples:
 "events": "MyMod_CustomOpen"
 ```
 
+---
+
 # 7. Animation Chains
 
 Example:
@@ -155,18 +163,16 @@ Example:
 Rules:
 - durations line up with animations by index.
 - Leave durations out entirely if you don’t care about timing.
-- Each animation entry:
-  - If it resolves to an Idle (by ID rules) → that idle plays.
-  - Otherwise treated as an animation event name.
+- Each animation entry is treated as an animation event name (idles disabled).
 
 Simple:
 ```json
 "animations": ["MyPickupIdle"]
 ```
 
-Mixed:
+Mixed IDs (for animations list, these will still be treated as event names until idle support returns):
 ```json
-"animations": ["000F2CA3","MyPlugin.esp~0x01234567","MyRawEventName"]
+"animations": ["000F2CA3","0x01234567~MyPlugin.esp","MyRawEventName"]
 ```
 
 ---
@@ -175,17 +181,24 @@ Mixed:
 
 If you skip filters, the definition applies broadly (just the event is checked).
 
-| Filter | Purpose |
-|--------|---------|
-| forms | Restrict to specific item IDs or groups |
-| form_types | Restrict to certain form types |
-| keywords | Item must have these keywords |
-| actors | Only these actors |
-| actor_keywords | Actor must have these keywords |
-| locations | Only in these locations |
+| Filter | Purpose | Negation (`!`) |
+|--------|---------|----------------|
+| forms | Restrict to specific item IDs or groups | Yes (strings) |
+| form_types | Restrict by numeric or named form types | Yes for names |
+| keywords | Item must have any of these keywords | Yes |
+| actors | Only/except these actors | Yes for strings |
+| actor_keywords | Actor must have any of these keywords | Yes |
+| locations | Only/except these locations | Yes |
+| conditions | Perk-based checks evaluated on (actor, targetRef) | Yes |
 
-Group files live in:  
-Data/SKSE/Plugins/DAF/formGroups
+Details:
+- “Any” semantics for keywords and locations (one match is enough).
+- Exclusion wins: if a token is excluded and matches, the definition is skipped.
+- For `conditions`, each token is a perk. Include list requires at least one perk to evaluate true; if any excluded perk evaluates true, the definition is skipped.
+
+Form Groups live in:  
+Data/SKSE/Plugins/DAF/formGroups  
+Documentation: [Form Groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups)
 
 ---
 
@@ -230,6 +243,30 @@ Custom event:
 }
 ```
 
+Negation:
+```json
+{
+  "priority": 12,
+  "events": [5],
+  "animations": ["MyPickupEvent"],
+  "keywords": ["WeapTypeSword", "!WeapTypeDagger"],
+  "forms": ["!Gold001"],
+  "form_types": ["Weapon", "!Armor"],
+  "actors": ["!Bandit01"],
+  "locations": ["!SovngardeLocation"]
+}
+```
+
+Conditions:
+```json
+{
+  "priority": 8,
+  "events": [6],
+  "animations": ["MyMod_Draw"],
+  "conditions": ["Armsman00", "!Stealth00"]
+}
+```
+
 Layered naming strategy:
 ```
 animData/MyMod/
@@ -246,12 +283,12 @@ Mixed ID styles:
   "animations": [
     "MyMod_Draw",
     "00012EB7",
-    "MyPlugin.esp~0x01ABCDEF"
+    "0x01ABCDEF~MyPlugin.esp"
   ],
   "forms": [
     "IronSword",
     "00012EB7",
-    "MyPlugin.esp~0x01ABCDEF"
+    "0x01ABCDEF~MyPlugin.esp"
   ]
 }
 ```
@@ -273,19 +310,22 @@ Mixed ID styles:
 
 | Problem | Why | Fix |
 |---------|-----|-----|
-| File ignored | Wrong folder level | Place in animData/YourFolder/ |
+| File ignored | Wrong folder level | Place in animData/MyMod/ |
+| Folder skipped | Special characters in folder name | Use letters, numbers, underscores only |
 | Not listed in log | Wrong extension | Must be .json |
 | Animation not playing | Filters too strict / wrong event | Temporarily remove filters & test |
-| ID not found | Typo or format issue | Re-check IDs (plugin~0x..., 8-hex FormID, EditorID) |
+| ID not found | Typo or format issue | Re-check IDs |
 | Wrong definition chosen | Priority misunderstanding | Lower number wins |
 | delay true returns 0 | All durations are 0 | Use a number or add durations |
-| Custom event unused | Not triggered | Other mod must send it (future doc) |
+| Custom event unused | Not triggered | Other mod must send it |
+| Nothing happens on pickup/activate | Target ref disabled/deleted | Ensure the reference is valid/alive |
 
 ---
 
 # 13. Pre-Test Checklist
 
 - [ ] File is in animData/MyMod/ (one folder deep)
+- [ ] Folder name contains only letters/numbers/underscores (no special chars)
 - [ ] events set (numbers or one custom name)
 - [ ] animations list not empty
 - [ ] durations (if present) match animations count
@@ -303,7 +343,7 @@ Standard:
 {
   "priority": 20,
   "events": [EVENT_NUMBER],
-  "animations": ["YourIdleOrAnimName"],
+  "animations": ["YourAnimEventName"],
   "forms": ["IronSword"]
 }
 ```
