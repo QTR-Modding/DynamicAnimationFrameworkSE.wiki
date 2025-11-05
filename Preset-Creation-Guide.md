@@ -195,6 +195,7 @@ Details:
 - “Any” semantics for keywords and locations (one match is enough).
 - Exclusion wins: if a token is excluded and matches, the definition is skipped.
 - For `conditions`, each token is a perk. Include list requires at least one perk to evaluate true; if any excluded perk evaluates true, the definition is skipped.
+> ⚠️ The actor does **not** have to have the perk.
 
 Form Groups live in:  
 Data/SKSE/Plugins/DAF/formGroups  
