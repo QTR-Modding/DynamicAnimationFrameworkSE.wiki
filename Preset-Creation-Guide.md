@@ -143,6 +143,8 @@ You can declare:
 | 24 | MenuCloseMap |
 | 25 | MenuOpenJournal |
 | 26 | MenuCloseJournal |
+| 27 | MagicEffectCast |
+| 28 | MagicEffectTarget |
 
 Examples:
 ```json
