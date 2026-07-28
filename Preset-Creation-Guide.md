@@ -50,7 +50,7 @@ No arrays of multiple definitions. Just plain key/value pairs.
 
 ---
 
-# 4. Supported Keys (Plain Language)
+# 4. Supported Keys
 
 | Key | Required? | What It Does |
 |-----|-----------|--------------|
@@ -115,36 +115,38 @@ You can declare:
 - A list of built‑in event numbers, OR
 - Use a custom event name when a mod registers/sends its own event via the API with that name.
 
-| Number | Event |
-|--------|-------|
-| 1 | Activate |
-| 2 | ItemAdd |
-| 3 | ItemRemove |
-| 4 | ItemDrop |
-| 5 | ItemPickup |
-| 6 | Equip |
-| 7 | Unequip |
-| 8 | Buy |
-| 9 | Sell |
-| 10 | MenuOpenInventory |
-| 11 | MenuCloseInventory |
-| 12 | MenuHoverInventory |
-| 13 | MenuOpenContainer |
-| 14 | MenuCloseContainer |
-| 15 | MenuHoverContainer |
-| 16 | MenuOpenMagic |
-| 17 | MenuCloseMagic |
-| 18 | MenuOpenBarter |
-| 19 | MenuCloseBarter |
-| 20 | MenuHoverBarter |
-| 21 | MenuOpenFavorites |
-| 22 | MenuCloseFavorites |
-| 23 | MenuOpenMap |
-| 24 | MenuCloseMap |
-| 25 | MenuOpenJournal |
-| 26 | MenuCloseJournal |
-| 27 | MagicEffectCast |
-| 28 | MagicEffectTarget |
+| Number | Event | Actor | Form |
+|--------|-------|-------|------|
+| 1 | Activate | Activating actor | Activated reference |
+| 2 | ItemAdd | Actor receiving the item | Added item |
+| 3 | ItemRemove | Actor losing the item | Removed item |
+| 4 | ItemDrop | Actor dropping the item | Dropped item |
+| 5 | ItemPickup | Actor picking up the item | Picked-up reference |
+| 6 | Equip | Actor equipping the item | Equipped item |
+| 7 | Unequip | Actor unequipping the item | Unequipped item |
+| 8 | Buy | Buying actor | Bought item |
+| 9 | Sell | Selling actor | Sold item |
+| 10 | MenuOpenInventory | Player | — |
+| 11 | MenuCloseInventory | Player | — |
+| 12 | MenuHoverInventory | Item owner (must be an Actor) | Hovered item |
+| 13 | MenuOpenContainer | Player | — |
+| 14 | MenuCloseContainer | Player | — |
+| 15 | MenuHoverContainer | Item owner (must be an Actor) | Hovered item |
+| 16 | MenuOpenMagic | Player | — |
+| 17 | MenuCloseMagic | Player | — |
+| 18 | MenuOpenBarter | Player | — |
+| 19 | MenuCloseBarter | Player | — |
+| 20 | MenuHoverBarter | Item owner (must be an Actor) | Hovered item |
+| 21 | MenuOpenFavorites | Player | — |
+| 22 | MenuCloseFavorites | Player | — |
+| 23 | MenuOpenMap | Player | — |
+| 24 | MenuCloseMap | Player | — |
+| 25 | MenuOpenJournal | Player | — |
+| 26 | MenuCloseJournal | Player | — |
+| 27 | MagicEffectCast | Effect caster | Magic Effect (MGEF) |
+| 28 | MagicEffectTarget | Effect target | Magic Effect (MGEF) |
+
+For a custom event, the plugin sending the event supplies the Actor and Form through the API.
 
 Examples:
 ```json
