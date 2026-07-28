@@ -52,21 +52,21 @@ No arrays of multiple definitions. Just plain key/value pairs.
 
 # 4. Supported Keys
 
-| Key | Required? | What It Does |
-|-----|-----------|--------------|
-| priority | No (default 0) | Lower number wins if multiple match |
-| events | Yes | List of built‑in event numbers OR one custom event name (string) |
-| animations | Yes | List of animation entries (animation event names; idles currently disabled) |
-| durations | No | List of animation durations in milliseconds |
-| forms | No | IDs to react to (supports negation via `!` in string tokens) |
-| form_types | No | Form types (numbers or names; names support negation via `!`) |
-| keywords | No | Item keywords or keyword groups (supports negation via `!`) |
-| actors | No | IDs for the actors you want to target (strings support negation via `!`) |
-| locations | No | Location IDs (supports negation via `!`) |
-| actor_keywords | No | Keywords the actor must have (supports negation via `!`) |
-| conditions | No | Perk IDs evaluated as conditions on (actor, targetRef); supports negation via `!` |
-| attach_node | No | A node name to attach item 3D to |
-| delay | No | A single number OR true (explained below) |
+| Key | Required? | Type | Negation | What It Does |
+|-----|-----------|------|----------|--------------|
+| `priority` | No; default `0` | `integer` | No | Lower numbers win when multiple presets match |
+| `events` | Yes | `integer[]` or `string` | No | Uses built-in event numbers `1–28` or one custom event name |
+| `animations` | Yes | `string[]` | No | Animation events played in order |
+| `durations` | No | `integer[]` | No | Sets each animation's duration in milliseconds by matching array position |
+| `forms` | No | `string[]` | Yes | Uses IDs to filter the Form supplied by the event |
+| `form_types` | No | `integer[]` or `string[]` | Names only | Filters by numeric or named Form types; do not mix both types |
+| `keywords` | No | `string[]` | Yes | Uses IDs to filter keywords on the supplied Form |
+| `actors` | No | `integer[]` or `string[]` | String IDs only | Uses IDs to filter the Actor; do not mix both types |
+| `locations` | No | `string[]` | Yes | Uses IDs to filter the Actor's current Location |
+| `actor_keywords` | No | `string[]` | Yes | Uses IDs to filter keywords on the Actor's base NPC |
+| `conditions` | No | `string[]` | Yes | Uses Perk IDs whose conditions are evaluated with the Actor and event Form |
+| `attach_node` | No | `string` | No | The node in the Animation Object's NIF where the event Form's 3D model is attached |
+| `delay` | No | `boolean` or `integer` | No | `true` uses total durations; a positive integer sets milliseconds; otherwise no delay |
 
 Notes on values and negation:
 - For string-based lists (forms, form_types when using names, keywords, actors when using names, locations, actor_keywords, conditions), prefix a token with `!` to exclude it.
