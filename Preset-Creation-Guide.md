@@ -24,7 +24,7 @@ Launch the game → log should show the folder and file were found.
 
 ---
 > ⚠️⚠️⚠️ Important ⚠️⚠️⚠️  
-> Idles are currently disabled. Please use animation event names.
+> Idles (TESIdleForm/IDLE) are currently disabled. Please use animation event names.
 
 ---
 
@@ -104,8 +104,17 @@ You can mix them in the same list.
 If something can’t be resolved, a log warning is shown.  
 Animation entries are used as animation event names (idles are currently disabled).
 
-Implementation detail:
-- When the game supplies a reference (e.g., picking up a placed reference), DAF matches `forms`, `keywords`, and `form_types` against the reference’s base object automatically.
+**<u>Implementation detail:</u>**
+
+When the game supplies a reference (e.g., picking up a placed reference), DAF matches `forms`, `keywords`, and `form_types` against the reference’s base object automatically.
+
+The event table below shows which Actor and Form each built-in event supplies. 
+The Actor is the reference that plays the animation. 
+The Form is the related object used by form filters. 
+See section 8 for the exact matching rules.
+
+Any unresolved named filter token, e.g., the form you give does not exist, the entire preset file will be skipped, which will write an error to `DynamicAnimationFrameworkSE.log`.
+Empty [form groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) and invalid form or event-type values are also rejected. The log identifies the problem and file.
 
 ---
 
@@ -128,15 +137,15 @@ You can declare:
 | 9 | Sell | Selling actor | Sold item |
 | 10 | MenuOpenInventory | Player | — |
 | 11 | MenuCloseInventory | Player | — |
-| 12 | MenuHoverInventory | Item owner (must be an Actor) | Hovered item |
+| 12 | MenuHoverInventory | Item owner | Hovered item |
 | 13 | MenuOpenContainer | Player | — |
 | 14 | MenuCloseContainer | Player | — |
-| 15 | MenuHoverContainer | Item owner (must be an Actor) | Hovered item |
+| 15 | MenuHoverContainer | Item owner | Hovered item |
 | 16 | MenuOpenMagic | Player | — |
 | 17 | MenuCloseMagic | Player | — |
 | 18 | MenuOpenBarter | Player | — |
 | 19 | MenuCloseBarter | Player | — |
-| 20 | MenuHoverBarter | Item owner (must be an Actor) | Hovered item |
+| 20 | MenuHoverBarter | Item owner | Hovered item |
 | 21 | MenuOpenFavorites | Player | — |
 | 22 | MenuCloseFavorites | Player | — |
 | 23 | MenuOpenMap | Player | — |
@@ -205,6 +214,20 @@ Form Groups live in:
 Data/SKSE/Plugins/DAF/formGroups  
 Documentation: [Form Groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups)
 
+What each filter checks:
+
+| Filter | Checked Against |
+|--------|-----------------|
+| actors | The Actor reference |
+| actor_keywords | The Actor's base NPC record |
+| locations | The Actor's current Location |
+| forms | The Form, or its base record if the event supplied a reference |
+| form_types | The type of the Form, or the type of its base record if the event supplied a reference |
+| keywords | Keywords on the Form, or on its base record if the event supplied a reference |
+| conditions | Perk conditions evaluated with the Actor as Subject and the original Form reference as Target, when available |
+
+- (Dynamic/FFXXXXXX) Keywords available at runtime through KID/SPID can be referenced by Editor ID in `keywords` and `actor_keywords`.
+- A Form-dependent include filter cannot match an event whose Form column is `—`.
 ---
 
 # 9. Priority (Lower Number = Stronger)
