@@ -86,32 +86,39 @@ This feature will delay the action associated with the event (pick up, open menu
 
 # 5. IDs (Very Important)
 
-Any field that talks about “ID” can use ANY of these styles:
+IDs written as strings can use any of these formats:
 
-1. Plugin‑local ID (load‑order safe):  
-   0x01ABCDEF~MyPlugin.esp
+1. Plugin-local FormID (load-order safe):  
+   `0x01ABCDEF~MyPlugin.esp`
 
-2. Full ID (8 hex digits):  
-   00012EB7
+2. Full FormID:  
+   `00012EB7`
 
-3. Editor name (the name shown in tools like xEdit / CK):  
-   IronSword
+3. Editor ID:  
+   `IronSword`
 
-4. Group name (for “forms” only, using a [Form Groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) file):  
-   CommonSwords
+These values are strings and must be written in quotes in JSON. You may mix these three formats within the same string array.
 
-You can mix them in the same list.  
-If something can’t be resolved, a log warning is shown.  
-Animation entries are used as animation event names (idles are currently disabled).
+`actors` also accepts non-negative FormIDs as an integer array. Do not mix integers and strings within the same `actors` array.
 
-**<u>Implementation detail:</u>**
+The following fields also accept a [Form Group](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) name:
 
-The event table below shows the Actor and Form supplied by each event:
+- `forms`
+- `keywords`
+- `locations`
+- `actor_keywords`
+- `conditions`
+
+Every Form in the group must have the record type required by that field. For example, a group used by `keywords` must contain only Keywords.
+
+**Implementation detail:**
+
+The [event table](#6-events-builtin--custom) shows the Actor and Form supplied by each event:
 
 - **Actor:** the Actor reference that plays the animation.
 - **Form:** the object related to the event and checked by `forms`, `form_types`, and `keywords`.
 
-If the Form is a placed or runtime reference, those filters check its base record instead. For example, picking up a placed Iron Sword checks the `IronSword` base weapon record.
+If the Form is a placed or runtime reference, those filters check its base record instead. For example, picking up a placed Iron Sword checks the `IronSword` weapon record.
 
 ---
 
