@@ -52,21 +52,21 @@ No arrays of multiple definitions. Just plain key/value pairs.
 
 # 4. Supported Keys
 
-| Key | Required? | Type | Negation | What It Does |
+| Key | Required? | Type | Negation Support | Form Groups Support | What It Does |
 |-----|-----------|------|----------|--------------|
-| `priority` | No; default `0` | `integer` | No | Lower numbers win when multiple presets match |
-| `events` | Yes | `integer[]` or `string` | No | Uses built-in event numbers `1–28` or one custom event name |
-| `animations` | Yes | `string[]` | No | Animation events played in order |
-| `durations` | No | `integer[]` | No | Sets each animation's duration in milliseconds by matching array position |
-| `forms` | No | `string[]` | Yes | Uses IDs to filter the Form supplied by the event |
-| `form_types` | No | `integer[]` or `string[]` | Names only | Filters by numeric or named Form types; do not mix both types |
-| `keywords` | No | `string[]` | Yes | Uses IDs to filter keywords on the supplied Form |
-| `actors` | No | `integer[]` or `string[]` | String IDs only | Uses IDs to filter the Actor; do not mix both types |
-| `locations` | No | `string[]` | Yes | Uses IDs to filter the Actor's current Location |
-| `actor_keywords` | No | `string[]` | Yes | Uses IDs to filter keywords on the Actor's base NPC |
-| `conditions` | No | `string[]` | Yes | Uses Perk IDs whose conditions are evaluated with the Actor and event Form |
-| `attach_node` | No | `string` | No | The node in the Animation Object's NIF where the event Form's 3D model is attached |
-| `delay` | No | `boolean` or `integer` | No | `true` uses total durations; a positive integer sets milliseconds; otherwise no delay |
+| `priority` | No; default `0` | `integer` | No | No | Lower numbers win when multiple presets match |
+| `events` | Yes | `integer[]` or `string` | No | No | Uses built-in event numbers `1–28` or one custom event name |
+| `animations` | Yes | `string[]` | No | No | Animation events played in order |
+| `durations` | No | `integer[]` | No | No | Sets each animation's duration in milliseconds by matching array position |
+| `forms` | No | `string[]` | Yes | Yes | Uses IDs to filter the Form supplied by the event |
+| `form_types` | No | `integer[]` or `string[]` | Names only | No | Filters by numeric or named Form types; do not mix both types |
+| `keywords` | No | `string[]` | Yes | Yes | Uses IDs to filter keywords on the supplied Form |
+| `actors` | No | `integer[]` or `string[]` | String IDs only | Yes | Uses IDs to filter the Actor; do not mix both types |
+| `locations` | No | `string[]` | Yes | Yes | Uses IDs to filter the Actor's current Location |
+| `actor_keywords` | No | `string[]` | Yes | Yes | Uses IDs to filter keywords on the Actor's base NPC |
+| `conditions` | No | `string[]` | Yes | Yes | Uses Perk IDs whose conditions are evaluated with the Actor and event Form |
+| `attach_node` | No | `string` | No | No | The node in the Animation Object's NIF where the event Form's 3D model is attached |
+| `delay` | No | `boolean` or `integer` | No | No | `true` uses total durations; a positive integer sets milliseconds; otherwise no delay |
 
 DAF can delay Activate, ItemAdd, ItemRemove, ItemDrop, ItemPickup, Buy, Sell, and menu-open actions. Other built-in events do not delay their underlying action. Custom events return the configured delay to the plugin that sent the event.
 
@@ -89,13 +89,12 @@ These values are strings and must be written in quotes in JSON. You may mix thes
 
 `actors` also accepts non-negative FormIDs as an integer array. Do not mix integers and strings within the same `actors` array.
 
-The following fields also accept a [Form Group](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) name:
+Fields marked `Yes` in the `Form Groups` column also accept a [Form Group](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) name. Every Form in the group must have the record type required by that field. For example, an `actors` group must contain only Actor references.
 
-- `forms`
-- `keywords`
-- `locations`
-- `actor_keywords`
-- `conditions`
+**Form Groups are stored in:**
+
+`Data/SKSE/Plugins/DAF/formGroups`
+
 
 Every Form in the group must have the record type required by that field. For example, a group used by `keywords` must contain only Keywords.
 
@@ -219,13 +218,7 @@ Actor-based filters can still match these events.
 
 Keywords created at runtime by KID or SPID can be used by Editor ID in `keywords` and `actor_keywords`.
 
-Form Groups are supported by `forms` and are stored in:
-
-`Data/SKSE/Plugins/DAF/formGroups`
-
-See [Form Groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups).
-
-If an included or excluded ID cannot be resolved, a referenced Form Group is empty, or a form type or event number is invalid, DAF skips the entire preset file. The log identifies the problem and file.
+> ⚠️ If an included or excluded ID cannot be resolved, a referenced Form Group is empty, or a form type or event number is invalid, DAF skips the entire preset file. The log identifies the problem and file.
 
 # 9. Priority (Lower Number = Stronger)
 
