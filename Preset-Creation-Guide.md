@@ -52,8 +52,8 @@ No arrays of multiple definitions. Just plain key/value pairs.
 
 # 4. Supported Keys
 
-| Key | Required? | Type | Negation Support | Form Groups Support | What It Does |
-|-----|-----------|------|----------|--------------|
+| Key | Required? | Type | Negation | Form Groups | What It Does |
+|-----|-----------|------|----------|-------------|--------------|
 | `priority` | No; default `0` | `integer` | No | No | Lower numbers win when multiple presets match |
 | `events` | Yes | `integer[]` or `string` | No | No | Uses built-in event numbers `1–28` or one custom event name |
 | `animations` | Yes | `string[]` | No | No | Animation events played in order |
