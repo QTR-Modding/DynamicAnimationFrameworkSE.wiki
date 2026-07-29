@@ -68,19 +68,7 @@ No arrays of multiple definitions. Just plain key/value pairs.
 | `attach_node` | No | `string` | No | The node in the Animation Object's NIF where the event Form's 3D model is attached |
 | `delay` | No | `boolean` or `integer` | No | `true` uses total durations; a positive integer sets milliseconds; otherwise no delay |
 
-Notes on values and negation:
-- For string-based lists (forms, form_types when using names, keywords, actors when using names, locations, actor_keywords, conditions), prefix a token with `!` to exclude it.
-- Numeric-only lists (actors as numeric IDs, form_types as numbers) are include-only.
-
-About delay:
-- `"delay": true` → returns sum of non‑zero durations (or 0 if none)  
-- `"delay": 30` → custom override by 30
-- Omit if not needed
-
-This feature will delay the action associated with the event (pick up, open menu, etc.) by the specified duration.
-
-> ⚠️ The delay feature is currently disabled on menu exit events.  
-> Contact the mod author if you need this feature.
+DAF can delay Activate, ItemAdd, ItemRemove, ItemDrop, ItemPickup, Buy, Sell, and menu-open actions. Other built-in events do not delay their underlying action. Custom events return the configured delay to the plugin that sent the event.
 
 ---
 
