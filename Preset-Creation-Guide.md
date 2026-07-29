@@ -291,24 +291,6 @@ animData/MyMod/
   60_GenericFallback.json
 ```
 
-Mixed ID styles:
-```json
-{
-  "priority": 8,
-  "events": [6],
-  "animations": [
-    "MyMod_Draw",
-    "00012EB7",
-    "0x01ABCDEF~MyPlugin.esp"
-  ],
-  "forms": [
-    "IronSword",
-    "00012EB7",
-    "0x01ABCDEF~MyPlugin.esp"
-  ]
-}
-```
-
 ---
 
 # 11. Naming Tips
