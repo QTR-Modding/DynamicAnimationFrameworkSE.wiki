@@ -152,11 +152,17 @@ You can declare:
 | 27 | MagicEffectCast | Effect caster | Magic Effect (MGEF) |
 | 28 | MagicEffectTarget | Effect target | Magic Effect (MGEF) |
 
-For a custom event, the plugin sending the event supplies the Actor and Form through the API.
+For custom events, the sending plugin supplies the Actor and Form through the [DAF API](https://github.com/QTR-Modding/DynamicAnimationFrameworkSE/wiki/API-Guide).
 
-Examples:
+<u>**Examples**</u>
+
+Built-in events
 ```json
 "events": [5,6]
+```
+
+Custom event:
+```json
 "events": "MyMod_CustomOpen"
 ```
 
