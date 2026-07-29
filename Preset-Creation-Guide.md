@@ -106,15 +106,12 @@ Animation entries are used as animation event names (idles are currently disable
 
 **<u>Implementation detail:</u>**
 
-When the game supplies a reference (e.g., picking up a placed reference), DAF matches `forms`, `keywords`, and `form_types` against the reference’s base object automatically.
+The event table below shows the Actor and Form supplied by each event:
 
-The event table below shows which Actor and Form each built-in event supplies. 
-The Actor is the reference that plays the animation. 
-The Form is the related object used by form filters. 
-See section 8 for the exact matching rules.
+- **Actor:** the Actor reference that plays the animation.
+- **Form:** the object related to the event and checked by `forms`, `form_types`, and `keywords`.
 
-Any unresolved named filter token, e.g., the form you give does not exist, the entire preset file will be skipped, which will write an error to `DynamicAnimationFrameworkSE.log`.
-Empty [form groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) and invalid form or event-type values are also rejected. The log identifies the problem and file.
+If the Form is a placed or runtime reference, those filters check its base record instead. For example, picking up a placed Iron Sword checks the `IronSword` base weapon record.
 
 ---
 
@@ -192,43 +189,42 @@ Mixed IDs (for animations list, these will still be treated as event names until
 
 # 8. Filters (Optional)
 
-If you skip filters, the definition applies broadly (just the event is checked).
-
-| Filter | Purpose | Negation (`!`) |
-|--------|---------|----------------|
-| forms | Restrict to specific item IDs or groups | Yes (strings) |
-| form_types | Restrict by numeric or named form types | Yes for names |
-| keywords | Item must have any of these keywords | Yes |
-| actors | Only/except these actors | Yes for strings |
-| actor_keywords | Actor must have any of these keywords | Yes |
-| locations | Only/except these locations | Yes |
-| conditions | Perk-based checks evaluated on (actor, targetRef) | Yes |
-
-Details:
-- “Any” semantics for keywords and locations (one match is enough).
-- Exclusion wins: if a token is excluded and matches, the definition is skipped.
-- For `conditions`, each token is a perk. Include list requires at least one perk to evaluate true; if any excluded perk evaluates true, the definition is skipped.
-> ⚠️ The actor does **not** have to have the perk.
-
-Form Groups live in:  
-Data/SKSE/Plugins/DAF/formGroups  
-Documentation: [Form Groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups)
-
-What each filter checks:
+If you omit all filters, the preset can match whenever one of its events occurs.
 
 | Filter | Checked Against |
 |--------|-----------------|
-| actors | The Actor reference |
-| actor_keywords | The Actor's base NPC record |
-| locations | The Actor's current Location |
-| forms | The Form, or its base record if the event supplied a reference |
-| form_types | The type of the Form, or the type of its base record if the event supplied a reference |
-| keywords | Keywords on the Form, or on its base record if the event supplied a reference |
-| conditions | Perk conditions evaluated with the Actor as Subject and the original Form reference as Target, when available |
+| `forms` | The Form supplied by the event, or its base record when it is a reference |
+| `form_types` | The type of that Form or base record |
+| `keywords` | Keywords on that Form or base record |
+| `actors` | The Actor reference that plays the animation |
+| `actor_keywords` | The Actor's base NPC record |
+| `locations` | The Actor's current Location |
+| `conditions` | Perk conditions evaluated with the Actor as Subject and the original Form reference as Target, when available |
 
-- (Dynamic/FFXXXXXX) Keywords available at runtime through KID/SPID can be referenced by Editor ID in `keywords` and `actor_keywords`.
-- A Form-dependent include filter cannot match an event whose Form column is `—`.
----
+Matching rules:
+
+- Entries without `!` are includes. Entries beginning with `!` are exclusions.
+- Entries within one include filter use OR: any one may match.
+- Different filter categories use AND: every configured category must match.
+- Any matching exclusion rejects the preset.
+- An empty filter array behaves like an omitted filter.
+- For `conditions`, at least one included Perk must evaluate true. Any excluded Perk that evaluates true rejects the preset.
+- The Actor does not need to have the Perk used by `conditions`.
+
+In the [event table](#6-events-builtin--custom), `—` means the event provides no Form. Therefore, a preset using an include filter for `forms`, `form_types`, or `keywords` cannot match that event. 
+Actor-based filters can still match these events.
+
+`actors` must use Actor reference IDs (`ACHR`), not NPC base-record IDs (`NPC_`).
+
+Keywords created at runtime by KID or SPID can be used by Editor ID in `keywords` and `actor_keywords`.
+
+Form Groups are supported by `forms` and are stored in:
+
+`Data/SKSE/Plugins/DAF/formGroups`
+
+See [Form Groups](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups).
+
+If an included or excluded ID cannot be resolved, a referenced Form Group is empty, or a form type or event number is invalid, DAF skips the entire preset file. The log identifies the problem and file.
 
 # 9. Priority (Lower Number = Stronger)
 
@@ -280,7 +276,7 @@ Negation:
   "keywords": ["WeapTypeSword", "!WeapTypeDagger"],
   "forms": ["!Gold001"],
   "form_types": ["Weapon", "!Armor"],
-  "actors": ["!Bandit01"],
+  "actors": ["!PlayerRef"],
   "locations": ["!SovngardeLocation"]
 }
 ```
