@@ -326,7 +326,7 @@ animData/MyMod/
 - [ ] Folder name contains only letters/numbers/underscores (no special chars)
 - [ ] events set (numbers or one custom name)
 - [ ] animations list not empty
-- [ ] durations (if present) match animations count
+- [ ] durations (if present) are in milliseconds and correspond to animations by array position
 - [ ] IDs valid where used
 - [ ] priority chosen (lower = stronger)
 - [ ] delay correct (or omitted)
