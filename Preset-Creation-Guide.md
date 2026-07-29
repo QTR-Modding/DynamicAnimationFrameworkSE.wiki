@@ -37,7 +37,7 @@ Launch the game → log should show the folder and file were found.
 | No nested folders | animData/MyMod/Sub/… (ignored) |
 | No JSON directly in animData root | Ignored |
 | Folder naming | Keep it simple (letters, numbers, underscores) |
-| Special characters are skipped | Folders with any of these characters are skipped and warned: `! @ # $ % ^ & * ( ) [ ] { } ; : ' " \ | , . < > / ?` |
+| Special characters are skipped | Folders with any of these characters are skipped and warned: `! @ # $ % ^ & * ( ) [ ] { } ; : ' " \ \| , . < > / ?` |
 
 Use one folder per mod/author.
 
@@ -204,9 +204,9 @@ Matching rules:
 - Entries without `!` are includes. Entries beginning with `!` are exclusions.
 - Entries within one include filter use OR: any one may match.
 - Different filter categories use AND: every configured category must match.
-- Any matching exclusion rejects the preset.
+- Any matching exclusion prevents the preset from matching the current event.
 - An empty filter array behaves like an omitted filter.
-- For `conditions`, at least one included Perk must evaluate true. Any excluded Perk that evaluates true rejects the preset.
+- For `conditions`, at least one included Perk must evaluate true. Any excluded Perk that evaluates true prevents the preset from matching the current event.
 - The Actor does not need to have the Perk used by `conditions`.
 
 In the [event table](#6-events-builtin--custom), `—` means the event provides no Form. Therefore, a preset using an include filter for `forms`, `form_types`, or `keywords` cannot match that event. 
@@ -298,7 +298,7 @@ animData/MyMod/
 | Thing | Tip | Example |
 |-------|-----|---------|
 | Folder | Use mod or author name | MyMod |
-| File | <priority>_<topic>.json | 05_IronSword.json |
+| File | `<priority>_<topic>.json` | 05_IronSword.json |
 | Custom event | Prefix with mod name | MyMod_Inspect |
 | Animation names | Consistent prefix | MyMod_Draw |
 
