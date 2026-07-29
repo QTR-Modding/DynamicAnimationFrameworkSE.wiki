@@ -184,8 +184,12 @@ Example:
 ```
 
 Rules:
-- durations line up with animations by index.
-- Leave durations out entirely if you don’t care about timing.
+- Each duration corresponds to the animation at the same array position.
+- If an animation has no matching duration, its duration is `0`.
+- `durations` is optional and contains milliseconds.
+- Extra durations do not correspond to an animation, but are still included when `"delay": true` calculates the total delay.
+- Leave durations out entirely if you don't care about timing.
+- IDLE Form support is currently disabled.
 - Each animation entry is treated as an animation event name (idles disabled).
 
 Simple:
@@ -193,10 +197,6 @@ Simple:
 "animations": ["MyPickupIdle"]
 ```
 
-Mixed IDs (for animations list, these will still be treated as event names until idle support returns):
-```json
-"animations": ["000F2CA3","0x01234567~MyPlugin.esp","MyRawEventName"]
-```
 
 ---
 
