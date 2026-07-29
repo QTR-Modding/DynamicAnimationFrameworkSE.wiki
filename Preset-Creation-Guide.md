@@ -89,14 +89,12 @@ These values are strings and must be written in quotes in JSON. You may mix thes
 
 `actors` also accepts non-negative FormIDs as an integer array. Do not mix integers and strings within the same `actors` array.
 
-Fields marked `Yes` in the `Form Groups` column also accept a [Form Group](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) name. Every Form in the group must have the record type required by that field. For example, an `actors` group must contain only Actor references.
+Fields marked `Yes` in the `Form Groups` column also accept a [Form Group](https://github.com/QTR-Modding/CLibUtilsQTR/wiki/Form-Groups) name. 
+Every Form in the group must have the record type required by that field. For example, an `actors` group must contain only Actor references.
 
 **Form Groups are stored in:**
 
 `Data/SKSE/Plugins/DAF/formGroups`
-
-
-Every Form in the group must have the record type required by that field. For example, a group used by `keywords` must contain only Keywords.
 
 **Implementation detail:**
 
